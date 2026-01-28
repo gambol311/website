@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>2XS Fitness Center | Miami Gym</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #e10600;
+      --dark: #0d0d0d;
+      --light: #ffffff;
+      --gray: #bfbfbf;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--dark);
+      color: var(--light);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* NAVBAR */
+    header {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 999;
+      background: rgba(0,0,0,0.9);
+    }
+
+    .nav {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      color: var(--primary);
+      letter-spacing: 2px;
+    }
+
+    .nav ul {
+      display: flex;
+      list-style: none;
+      gap: 25px;
+    }
+
+    .nav ul li a:hover {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      height: 100vh;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1571019613914-85f342c55f15') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .hero-content {
+      max-width: 600px;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero span {
+      color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      margin-right: 15px;
+      border-radius: 30px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn.secondary {
+      background: transparent;
+      border: 2px solid var(--primary);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      opacity: 0.9;
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 90px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      margin-bottom: 40px;
+      text-align: center;
+    }
+
+    /* SERVICES */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: #151515;
+      padding: 30px;
+      border-radius: 12px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    /* TRAINERS */
+    .trainer img {
+      width: 100%;
+      border-radius: 12px;
+      margin-bottom: 15px;
+    }
+
+    /* PRICING */
+    .price {
+      font-size: 36px;
+      color: var(--primary);
+      margin: 20px 0;
+    }
+
+    /* TIMETABLE */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #151515;
+    }
+
+    table th, table td {
+      padding: 15px;
+      border: 1px solid #333;
+      text-align: center;
+    }
+
+    table th {
+      background: var(--primary);
+    }
+
+    /* CONTACT */
+    form {
+      display: grid;
+      gap: 15px;
+    }
+
+    input, textarea {
+      padding: 12px;
+      border-radius: 6px;
+      border: none;
+      font-family: inherit;
+    }
+
+    footer {
+      background: #000;
+      padding: 30px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--gray);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 768px) {
+      .nav ul {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #000;
+        flex-direction: column;
+        display: none;
+      }
+
+      .nav ul.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="logo">2XS FITNESS</div>
+    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <ul id="menu">
+      <li><a href="#programs">Programs</a></li>
+      <li><a href="#trainers">Trainers</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Push Beyond Your <span>Limits</span></h1>
+    <p>Elite personal training & private fitness lessons in Miami.</p><br>
+    <a href="#pricing" class="btn">Join Now</a>
+    <a href="#contact" class="btn secondary">Book Free Trial</a>
+  </div>
+</section>
+
+<section id="programs">
+  <h2>Training Programs</h2>
+  <div class="grid">
+    <div class="card">💪 Personal Training</div>
+    <div class="card">🔥 Private Lessons</div>
+    <div class="card">🏋 Strength & Conditioning</div>
+    <div class="card">⚡ Fat Loss Programs</div>
+  </div>
+</section>
+
+<section id="trainers">
+  <h2>Expert Trainers</h2>
+  <div class="grid">
+    <div class="card trainer">
+      <img src="https://images.unsplash.com/photo-1605296867304-46d5465a13f1">
+      <h3>Certified Strength Coach</h3>
+    </div>
+    <div class="card trainer">
+      <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07b">
+      <h3>Personal Fitness Expert</h3>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>Pricing Plans</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Starter</h3>
+      <div class="price">$99</div>
+      <p>Weekly Sessions</p>
+    </div>
+    <div class="card">
+      <h3>Pro</h3>
+      <div class="price">$199</div>
+      <p>Unlimited Training</p>
+    </div>
+  </div>
+</section>
+
+<section id="timetable">
+  <h2>Opening Hours</h2>
+  <table>
+    <tr><th>Day</th><th>Time</th></tr>
+    <tr><td>Mon – Fri</td><td>5am – 10:30pm</td></tr>
+    <tr><td>Saturday</td><td>8am – 8pm</td></tr>
+    <tr><td>Sunday</td><td>9am – 2pm</td></tr>
+  </table>
+</section>
+
+<section id="contact">
+  <h2>Book Your Free Trial</h2>
+  <form>
+    <input type="text" placeholder="Your Name" required>
+    <input type="email" placeholder="Email" required>
+    <input type="tel" placeholder="Phone">
+    <textarea rows="4" placeholder="Message"></textarea>
+    <button class="btn">Submit</button>
+  </form>
+  <p style="margin-top:20px;text-align:center;">
+    📍 4619 NW 7th St, Miami, FL 33126<br>
+    📞 +1 305-774-6774
+  </p>
+</section>
+
+<footer>
+  © 2026 2XS Fitness Center. All Rights Reserved.
+</footer>
+
+<script>
+  function toggleMenu() {
+    document.getElementById('menu').classList.toggle('active');
+  }
+</script>
+
+</body>
+</html>
